@@ -23,7 +23,7 @@ Beyond radio broadcasting, Mexalounge is developing a digital ecosystem featurin
 
 ## 🌐 Official Website
 
-https://mexaloungeradio.blogspot.com/
+https://mexalounge-radio.github.io/live/
 
 ## 📂 Media & Business Information
 
