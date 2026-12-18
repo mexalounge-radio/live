@@ -343,31 +343,43 @@ $('#ranking').replaceChildren();data.top20.slice(0,chartOpen?20:5).forEach(v=>{l
 $('#allChart').onclick=()=>{chartOpen=!chartOpen;chart()}
 let fest=false,limit=4;
 function card(title,meta,url,src,i){
-let a=link('',url,'card'),img=el('img');img.loading='lazy';img.alt='';img.onerror=()=>{let t=cover(i);t.style.cssText='display:block;width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;margin-bottom:12px';img.replaceWith(t)};img.src=src;a.append(img,el('small','',meta),el('b','',title));return a}
+let a=link('',url,'card'),img=el('img');img.loading='lazy';img.alt='';img.onerror=()=>{let t=cover(i);t.style.cssText='display:block;width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;margin-bottom:12px';img.replaceWith(t)};if(src)img.src=src;else{img=cover(i);img.style.cssText='display:block;width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;margin-bottom:12px'}a.append(img,el('small','',meta),el('b','',title));return a}
 function events(){
-let arr=fest?[...data.festival].sort((a,b)=>((a.date<new Date().toISOString().slice(0,10))-(b.date<new Date().toISOString().slice(0,10)))||a.date.localeCompare(b.date)):data.events;
+let today=new Date().toISOString().slice(0,10),arr=fest?data.festival.filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&!Number.isNaN(Date.parse(v.date))&&new Date(v.date).toISOString().slice(0,10)===v.date&&v.date>=today).sort((a,b)=>a.date.localeCompare(b.date)):data.events;
 $('#eventlist').replaceChildren();arr.slice(0,limit).forEach((v,i)=>{let date=fest?new Date(v.date+'T12:00:00Z').toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'UTC'}):'Tickets & info';let title=fest?v.festival:v.title;
-if(!fest&&v.date&&!/TBA/i.test(v.date)&&v.date.toLowerCase()!=v.title.toLowerCase())title=v.date+' · '+title;$('#eventlist').append(card(title,(v.location||v.country)+' · '+date,v.link||v.url,v.image,i))});$('#next').hidden=limit>=arr.length;$('#next').textContent=fest?'More festivals':'More events'}
+if(!fest&&v.date&&!/TBA/i.test(v.date)&&v.date.toLowerCase()!=v.title.toLowerCase())title=v.date+' · '+title;$('#eventlist').append(card(title,(v.location||v.country)+' · '+date,v.link||v.url,v.image,i))});
+if(fest&&!arr.length)$('#eventlist').append(el('p','empty-state','No upcoming festivals are listed right now.'));
+$('#next').hidden=limit>=arr.length;$('#next').textContent=fest?'More festivals':'More events'}
 $$('.tabs button').forEach((b,i)=>b.onclick=()=>{fest=!!i;limit=4;$$('.tabs button').forEach(t=>t.setAttribute('aria-pressed',t===b));events()});$('#next').onclick=()=>{limit+=8;events()}
-const path='https://djmag.com/sites/default/files/styles/djm_23_1005x565/public/2026-12/'
 function news(items){$('#newslist').replaceChildren();items.forEach(([title,date,url,src,source],i)=>{let p=el('div','post');p.append(card(title,date,url,src,i));if(source)p.append(link('Original article',source,'link'));$('#newslist').append(p)})}
-news([['Live music and club culture photography exhibition from Khroma Collective takes place this weekend','12 Dec 2026',blog+'2026/12/live-music-and-club-culture-photography.html',path+'260807_BOARDMASTERS_2026_KhaliAckford_%40khaliphotography_%40khromacollective-DSC_0584.jpg.webp?itok=GMxnh2Ia149566054','https://djmag.com/news/live-music-and-club-culture-photography-exhibition-khroma-collective-takes-place-weekend'],['Riria announces four-week Phonox residency for 2027','11 Dec 2026',blog+'2026/12/riria-announces-four-week-phonox.html',path+'riria-credit-george-carr.jpg.webp?itok=484AbT_Z710031640','https://djmag.com/news/riria-announces-four-week-phonox-residency-2027']])
 async function refresh(k,fn){
-try{let r=await fetch('https://raw.githubusercontent.com/kadirtank-cell/mexalounge-events/refs/heads/main/'+k+'.json',{cache:'no-cache'});let a=await r.json();if(Array.isArray(a)&&a.length){data[k]=a;fn()}}catch{}}
+try{let r=await fetch('https://raw.githubusercontent.com/kadirtank-cell/mexalounge-events/refs/heads/main/'+k+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let a=await r.json();if(Array.isArray(a)&&(a.length||k==='events'||k==='festival')){data[k]=a;fn()}else throw Error('Unexpected data format')}
+catch(e){console.warn('Could not refresh '+k+' data:',e);if(k==='events'||k==='festival')note('Could not refresh event data. Showing the saved list.')}}
 tracks();chart();events()
 refresh('history',tracks);refresh('top20',chart);refresh('events',events);refresh('festival',events);setInterval(()=>refresh('history',tracks),90000)
+setInterval(()=>{refresh('events',events);refresh('festival',events)},900000)
+function bloggerFeed(){
+return new Promise((resolve,reject)=>{
+let callback='__mexaloungeFeed'+Date.now(),script=el('script'),timer=setTimeout(()=>finish(Error('Feed request timed out')),12000);
+function finish(error,feed){clearTimeout(timer);delete window[callback];script.remove();error?reject(error):resolve(feed)}
+window[callback]=feed=>finish(null,feed);script.onerror=()=>finish(Error('Feed request failed'));
+script.src=blog+'feeds/posts/default?alt=json-in-script&max-results=6&callback='+callback+'&_='+Date.now();document.head.append(script)
+})}
 async function latestNews(){
 try{
-const feed=await (await fetch(blog+'feeds/posts/default?alt=json&max-results=2')).json();
-const items=feed.feed.entry.map(post=>{
-const url=post.link.find(l=>l.rel==='alternate').href;
+const feed=await bloggerFeed(),entries=feed?.feed?.entry||[],items=entries.map(post=>{
+const href=post.link?.find(l=>l.rel==='alternate')?.href;
+if(!href||!post.title?.$t||!post.published?.$t)return null;
+const url=new URL(href,blog);if(url.hostname!==new URL(blog).hostname)return null;
 const doc=new DOMParser().parseFromString(post.content?.$t||'', 'text/html');
-const src=doc.querySelector('img')?.getAttribute('src')||post.media$thumbnail?.url;
+let src=doc.querySelector('img')?.getAttribute('src')||post.media$thumbnail?.url;
+if(src)src=new URL(src,blog).href;
 const source=doc.querySelector('a[href^="https://djmag.com/"]')?.href;
-return [post.title.$t,new Date(post.published.$t).toLocaleDateString('en-GB',{dateStyle:'medium'}),url,src,source]
-});
-if(items.length===2&&items.every(item=>item[2].startsWith(blog)&&item[3]?.startsWith('https://'))&&items[0][2]!==$('#newslist .card').href){
-news(items);$('#older').href=blog+'search?updated-max='+encodeURIComponent(feed.feed.entry[1].published.$t)+'&max-results=2'}
-}catch{}}
-latestNews()
+return {item:[post.title.$t,new Date(post.published.$t).toLocaleDateString('en-GB',{dateStyle:'medium'}),url.href,src,source],published:post.published.$t}
+}).filter(Boolean);
+if(!items.length)throw Error('No valid posts in Blogger feed');
+news(items.map(post=>post.item));
+$('#older').href=blog+'search?updated-max='+encodeURIComponent(items.at(-1).published)+'&max-results=6'
+}catch(e){console.warn('Could not load latest Blogger posts:',e);$('#newslist').replaceChildren(el('p','empty-state','Could not load the latest posts. Visit the blog for current updates: '));$('#newslist').append(link('Mexalounge Radio Blog',blog,'link'))}}
+latestNews();setInterval(latestNews,900000)
 </script></body></html>
