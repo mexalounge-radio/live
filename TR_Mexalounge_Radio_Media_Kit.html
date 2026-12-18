@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<!-- Google Analytics 4 - Mexalounge Radio -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MJPCZ5ZP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b17">
+<title>Mexalounge Radio | Media Kit</title>
+
+<style>
+:root{
+  --bg:#090b17;
+  --panel:#171a30;
+  --line:#343852;
+  --cyan:#00ffff;
+  --purple:#9b30ff;
+  --text:#f6f7ff;
+  --muted:#aeb5d0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 85% 0%,#342052,transparent 38%),
+    radial-gradient(ellipse at 0% 35%,#083b4b,transparent 38%),
+    var(--bg);
+  color:var(--text);
+  font:16px/1.6 system-ui,Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--cyan)}
+button{cursor:pointer;font:inherit}
+[hidden]{display:none!important}
+.container{width:min(1120px,calc(100% - 36px));margin:auto}
+
+/* ÜST MENÜ */
+header{
+  position:sticky;top:0;z-index:20;
+  background:#090b17ee;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:76px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.brand{font-size:18px;font-weight:900;letter-spacing:2px}
+.brand span{color:var(--cyan)}
+.social{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.social a{
+  min-width:42px;height:40px;padding:0 9px;
+  display:grid;place-items:center;
+  background:#191d34;border:1px solid var(--line);
+  border-radius:10px;font-size:11px;font-weight:800;
+}
+.social a:hover{border-color:var(--cyan)}
+
+/* HERO */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:95px 0 80px;
+}
+.hero-inner{position:relative;z-index:1}
+.eyebrow{
+  color:var(--cyan);
+  font-size:12px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;
+}
+h1{
+  font-size:clamp(48px,8vw,92px);
+  line-height:1.04;letter-spacing:-5px;
+  margin:20px 0;
+}
+.gradient{
+  background:linear-gradient(100deg,var(--cyan),var(--purple));
+  background-clip:text;-webkit-background-clip:text;
+  color:transparent;
+}
+.lead{font-size:20px;max-width:690px;color:#c4c9e0}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.tag{
+  padding:8px 15px;border-radius:30px;
+  border:1px solid #514878;
+  background:#19172e;font-size:13px;
+}
+
+/* PLAK */
+.disc{
+  position:absolute;
+  width:285px;height:285px;
+  right:0;top:55px;
+  border-radius:50%;
+  background:
+    repeating-radial-gradient(circle,
+      #0c0d16 0px,#0c0d16 3px,
+      #303044 4px,#10111a 6px);
+  border:9px solid #151625;
+  box-shadow:0 20px 60px #0009,0 0 40px #9b30ff20;
+  opacity:.85;
+}
+.disc::before{
+  content:"MEXALOUNGE";
+  position:absolute;inset:85px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#090b17;font-size:10px;font-weight:900;
+}
+.disc::after{
+  content:"";
+  position:absolute;
+  width:12px;height:12px;
+  top:calc(50% - 6px);left:calc(50% - 6px);
+  border-radius:50%;background:#090b17;
+}
+.disc.spinning{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ORİJİNAL DÜZENDE KÜÇÜK PLAYER */
+.player{
+  width:min(100%,680px);
+  min-height:88px;
+  display:flex;align-items:center;gap:17px;
+  margin-top:45px;padding:13px 18px;
+  border-radius:18px;
+  background:#1c1e34ed;
+  border:1px solid #ffffff25;
+  box-shadow:0 12px 35px #0005;
+}
+.play{
+  width:55px;height:55px;flex-shrink:0;
+  border:0;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--cyan);color:#090b17;
+}
+.play:hover{background:#aaffff}
+.play svg{width:25px;height:25px;fill:currentColor}
+.song{width:190px;min-width:0}
+.song b,.song span{
+  display:block;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.song b{font-size:17px}
+.song span{font-size:13px;color:var(--muted)}
+#wave{flex:1;min-width:35px;height:45px}
+.volume{
+  display:flex;align-items:center;gap:9px;
+  border-left:1px solid #ffffff25;
+  padding-left:14px;
+}
+.volume button{
+  background:none;border:0;color:white;
+  font-size:20px;
+}
+.volume input{width:75px;accent-color:var(--cyan)}
+.player-state{font-size:12px;color:var(--cyan);margin-top:9px}
+.player-error{font-size:13px;color:#ffd19a;margin-top:8px}
+.player-error a{color:var(--cyan);text-decoration:underline}
+
+/* İÇERİK */
+section{padding:75px 0;border-top:1px solid #292d45}
+.section-head{max-width:760px;margin-bottom:32px}
+h2{
+  font-size:clamp(30px,4vw,46px);
+  letter-spacing:-2px;line-height:1.2;
+  margin:10px 0 18px;
+}
+p{color:var(--muted);margin:0 0 16px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.card{
+  background:linear-gradient(150deg,#1c2039,#121527);
+  border:1px solid var(--line);
+  border-radius:18px;padding:26px;
+}
+.card:hover{border-color:var(--purple)}
+.icon{font-size:29px;margin-bottom:15px}
+.card h3{margin:0 0 10px;font-size:20px}
+.card p{font-size:14px;margin:0}
+.button{
+  display:inline-block;
+  padding:13px 22px;margin-top:20px;
+  border-radius:10px;
+  background:linear-gradient(110deg,var(--cyan),var(--purple));
+  color:#080b18;font-weight:800;
+}
+.button:hover{color:#080b18}
+.contact{
+  padding:45px;text-align:center;
+  border:1px solid #4b4979;border-radius:22px;
+  background:linear-gradient(135deg,#20203e,#111528);
+}
+.contact p{max-width:620px;margin:0 auto 16px}
+footer{
+  text-align:center;padding:40px 20px;
+  color:var(--muted);font-size:13px;
+  border-top:1px solid var(--line);
+}
+@media(max-width:800px){
+  .grid{grid-template-columns:1fr 1fr}
+  .disc{width:200px;height:200px;opacity:.25}
+  .disc::before{inset:60px;font-size:8px}
+}
+@media(max-width:600px){
+  .nav{flex-direction:column;padding:13px 0;gap:12px}
+  .hero{padding:65px 0}
+  h1{letter-spacing:-3px}
+  .grid{grid-template-columns:1fr}
+  .player{gap:10px;padding:12px}
+  .play{width:48px;height:48px}
+  .song{flex:1;width:auto}
+  .song b{font-size:15px}
+  #wave{display:none}
+  .volume{border:0;padding-left:0}
+  .volume input{display:none}
+  .contact{padding:28px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .disc.spinning{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="https://kadirtank-cell.github.io/mexalounge-web">MEXA<span>LOUNGE</span></a>
+    <div class="social">
+      <a href="#" data-social="instagram" aria-label="Instagram">IG</a>
+      <a href="#" data-social="discord" aria-label="Discord">DIS</a>
+      <a href="#" data-social="linkedin" aria-label="LinkedIn">IN</a>
+      <a href="#" data-social="kick" aria-label="Kick">K</a>
+      <a href="#" data-social="twitch" aria-label="Twitch">TW</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+  <div class="container hero-inner">
+
+    <div class="disc" id="disc" aria-hidden="true"></div>
+
+    <div class="eyebrow">
+      BAĞIMSIZ ELEKTRONİK MÜZİK RADYOSU
+    </div>
+
+    <h1>
+      Radyodan fazlası.<br>
+      <span class="gradient">Müzikle bağlıyız.</span>
+    </h1>
+
+    <p class="lead">
+      Mexalounge Radio; dinleyicileri, DJ'leri,
+      prodüktörleri ve elektronik müzik topluluklarını
+      buluşturmayı hedefleyen, 7/24 kesintisiz yayın yapan
+      ve sanal dünyalara açılan bağımsız bir dijital radyo ve medya projesidir.
+    </p>
+
+    <div class="tags">
+      <span class="tag">24/7 Radio</span>
+      <span class="tag">Melodic Techno</span>
+      <span class="tag">Progressive House</span>
+      <span class="tag">Afro House</span>
+      <span class="tag">Trance</span>
+      <span class="tag">Dark & Peak Techno</span>
+      </div>
+
+    <div class="player">
+
+      <button class="play" id="playBtn"
+              aria-label="Canlı radyoyu başlat">
+        <svg viewBox="0 0 24 24">
+          <path id="playIcon"
+            d="M6 4.7Q6 2 8.5 3.4l12 7.2q2.2 1.4 0 2.8l-12 7.2Q6 22 6 19.3Z"/>
+        </svg>
+      </button>
+
+      <div class="song" aria-live="polite">
+        <b id="songTitle">Mexalounge Radio</b>
+        <span id="songArtist">Canlı yayın</span>
+      </div>
+
+      <canvas id="wave" aria-hidden="true"></canvas>
+
+      <div class="volume">
+        <button id="muteBtn" aria-label="Sesi kapat">🔊</button>
+        <input type="range" id="volume"
+               min="0" max="100" value="25"
+               aria-label="Ses seviyesi">
+      </div>
+
+    </div>
+
+    <div class="player-state" id="playerStatus">
+      ● LIVE RADIO · Dinlemek için oynat'a basın
+    </div>
+
+    <div class="player-error" id="playerError" hidden>
+      Yayın bağlantısı kurulamadı.
+      <a href="https://mexaloungeradio.blogspot.com/"
+         target="_blank" rel="noopener noreferrer">
+        Web sitesinden dinle
+      </a>
+    </div>
+
+    <audio id="audio" preload="none"></audio>
+
+  </div>
+</div>
+
+<section id="about">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">01 / HAKKIMIZDA</div>
+    <h2>
+      Müziğin ötesinde<br>
+      <span class="gradient">bir dijital ekosistem.</span>
+    </h2>
+    <p>
+      Mexalounge Radio yalnızca bir internet radyosu değildir; 7/24 kesintisiz yayın yapar
+      
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">📻</div>
+      <h3>7/24 Radyo & Yayın Akışı</h3>
+      <p>
+        Günün saatine göre Techno, Chill, Afro & Funky House, Progressive House,
+        Melodic Techno ve Peak/Trance kuşaklarıyla kesintisiz yayın.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎵</div>
+      <h3>Top 20 & Son Çalınanlar</h3>
+      <p>
+        Yayında en çok çalınan parçaların Top 20 listesi ve anlık çalma geçmişiyle
+        yeni parça keşfi.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📰</div>
+      <h3>Müzik Haberleri</h3>
+      <p>
+        Elektronik müzik dünyasından güncel haberler.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📅</div>
+      <h3>Festival & Kulüp Etkinlikleri</h3>
+      <p>
+        Dünya genelindeki kulüp geceleri ve festivaller için etkinlik radarı,
+        tarihler ve bilet/bilgi bağlantıları.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>Yayın & Dizin Platformları</h3>
+      <p>
+        Web sitesi, TuneIn, myTuner, Online Radio Box, Radio.net, Keepone, SoundNode, Nobex, Strema ve İnternet Radyo üzerinden dinleme;
+        
+        Hafta içi her akşam 18:00–03:00 arası Kick ve Twich  yayınları.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🕹️</div>
+      <h3>Sanal Dünyalar</h3>
+      <p>
+        Decentraland ve gelecekte VRChat üzerinde geliştirilen sanal kulüp ve sergi
+        mekânlarıyla interaktif topluluk deneyimi.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section id="community">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">02 / TOPLULUK</div>
+    <h2>
+      Dinleyici olmaktan<br>
+      <span class="gradient">daha fazlası.</span>
+    </h2>
+    <p>
+      Discord sunucumuz, canlı yayınlarımız ve sanal mekânlarımız dinleyicilerin
+      yayına katıldığı, parça önerdiği ve doğrudan etkileşim kurduğu alandır.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">🎙️</div>
+      <h3>AI Shoutout & İstek</h3>
+      <p>
+        Discord /request komutu veya İstek & Mesaj Kutusu üzerinden isminiz ve
+        şehrinizle mesaj gönderin; yapay zekâ seslendirmeli anonsla yayında yer alın.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎧</div>
+      <h3>Canlı Yayın & Müzik Sohbeti</h3>
+      <p>
+        Canlı yayın saatlerinde chat üzerinden bağlanın, parça keşifleri paylaşın
+        ve toplulukla birlikte dinleyin.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📢</div>
+      <h3>Duyurular & VR/Metaverse</h3>
+      <p>
+        Yeni yayın kuşakları, özel setler, Decentraland ve VRChat buluşmaları
+        ilk olarak topluluk kanallarında duyurulur.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section id="artists">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">03 / DJ & PRODÜKTÖRLER</div>
+    <h2>
+      Müziğinizi<br>
+      <span class="gradient">birlikte keşfedelim.</span>
+    </h2>
+    <p>
+      Bağımsız DJ'ler, prodüktörler ve plak şirketleriyle yeni müziklerin
+      yayına taşınması, konuk setler ve ortak projeler için açık bir iş birliği
+      süreci yürütüyoruz.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">💿</div>
+      <h3>Promo & Parça Gönderimi</h3>
+      <p>
+        Demo ve promo parçalarınızı e-posta veya mesaj kutusuyla iletin;
+        Melodic Techno, Progressive, Afro House ve Trance seçkilerinde değerlendirilsin.
+	<a class="button"
+       href="mailto:maxaloungeradio@gmail.com?subject=Mexalounge%20Radio%20%E2%80%94%20%C4%B0%C5%9F%20Birli%C4%9Fi%20/%20Promo">
+      ✉ İLETİŞİME GEÇ
+    </a>
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎚️</div>
+      <h3>Konuk DJ Setleri & Canlı Yayın</h3>
+      <p>
+        Özel kaydedilmiş miksler veya canlı yayın kuşaklarında ortak setlerle
+        dinleyici kitlesiyle buluşun.<p>
+	<a class="button"
+       href="mailto:maxaloungeradio@gmail.com?subject=Mexalounge%20Radio%20%E2%80%94%20%C4%B0%C5%9F%20Birli%C4%9Fi%20/%20Promo">
+      ✉ İLETİŞİME GEÇ
+    </a>
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Plak Şirketleri & Kürasyon</h3>
+      <p>
+        Yeni release'lerin rotasyona alınması, Top 20 ve yayın akışında öne
+        çıkarılması için plak şirketleriyle doğrudan iletişim.
+<a class="button"
+       href="mailto:maxaloungeradio@gmail.com?subject=Mexalounge%20Radio%20%E2%80%94%20%C4%B0%C5%9F%20Birli%C4%9Fi%20/%20Promo">
+      ✉ İLETİŞİME GEÇ
+    </a>
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section id="partners">
+<div class="container">
+
+  <div class="section-head">
+    <div class="eyebrow">04 / İŞ ORTAKLIKLARI</div>
+    <h2>
+      Birlikte<br>
+      <span class="gradient">büyüyelim.</span>
+    </h2>
+    <p>
+      Markalar, etkinlik organizatörleri, plak şirketleri ve dijital projelerle
+      radyo yayını, web/mobil dinleyici kitlesi ve sosyal kanallar üzerinden
+      iş birlikleri yapıyoruz.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">📣</div>
+      <h3>Parça & Albüm Tanıtımı</h3>
+      <p>
+        Yeni çıkan parçaların ve projelerin yayın rotasyonunda, Top 20 akışında
+        ve dijital kanallarda görünürlüğü.<p>
+<a class="button"
+       href="mailto:maxaloungeradio@gmail.com?subject=Mexalounge%20Radio%20%E2%80%94%20%C4%B0%C5%9F%20Birli%C4%9Fi%20/%20Promo">
+      ✉ İLETİŞİME GEÇ
+    </a>
+
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎟️</div>
+      <h3>Etkinlik & Sponsorluk</h3>
+      <p>
+        Konser, kulüp gecesi, festival ve sponsorluk iş birliklerinde özel yayın
+        ve duyuru entegrasyonları.<p>
+<a class="button"
+       href="mailto:maxaloungeradio@gmail.com?subject=Mexalounge%20Radio%20%E2%80%94%20%C4%B0%C5%9F%20Birli%C4%9Fi%20/%20Promo">
+      ✉ İLETİŞİME GEÇ
+    </a>
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">✨</div>
+      <h3>Medya & Sanal Alan Ortaklıkları</h3>
+      <p>
+        Ortak yayın serileri, marka entegrasyonları ve Decentraland / VRChat
+        sanal mekânlarında özel etkinlik ve sergi iş birlikleri.<p>
+<a class="button"
+       href="mailto:maxaloungeradio@gmail.com?subject=Mexalounge%20Radio%20%E2%80%94%20%C4%B0%C5%9F%20Birli%C4%9Fi%20/%20Promo">
+      ✉ İLETİŞİME GEÇ
+    </a>
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+
+  <div class="contact">
+    <div class="eyebrow">05 / İLETİŞİM</div>
+
+    <h2>
+      Bir fikriniz mi var?<br>
+      <span class="gradient">Konuşalım.</span>
+    </h2>
+
+    <p>
+      Promo gönderimi, konuk DJ seti, plak şirketi iş birliği, etkinlik tanıtımı
+      ve sponsorluk talepleriniz için doğrudan e-posta gönderebilir veya
+      Discord ve web sayfamızdaki mesaj kutusu üzerinden ulaşabilirsiniz.
+    </p>
+
+    <a class="button"
+       href="mailto:maxaloungeradio@gmail.com?subject=Mexalounge%20Radio%20%E2%80%94%20%C4%B0%C5%9F%20Birli%C4%9Fi%20/%20Promo">
+      ✉ İLETİŞİME GEÇ
+    </a>
+
+    <p style="margin-top:20px">
+      maxaloungeradio@gmail.com ·
+      <a href="https://mexaloungeradio.blogspot.com/" target="_blank" rel="noopener noreferrer">mexaloungeradio.blogspot.com</a>
+    </p>
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+  <strong>MEXALOUNGE RADIO</strong><br>
+  Independent Electronic Music Radio & Community Project · 24/7 Live Stream, Top 20, Events & Virtual Spaces
+  <br><br>
+  © <span id="year"></span> Mexalounge Radio
+</footer>
+
+<script>
+/* SOSYAL MEDYA LİNKLERİ */
+const socialLinks = {
+  instagram:"https://instagram.com/mexaloungeradio",
+  discord:"https://discord.gg/Sb7RD4PMPE",
+  linkedin:"https://www.linkedin.com/company/mexalounge-radio",
+  kick:"https://kick.com/mexaloungeradio",
+  twitch:"https://www.twitch.tv/mexaloungeradio"
+};
+
+document.querySelectorAll("[data-social]").forEach(a=>{
+  const url=socialLinks[a.dataset.social];
+  if(url){
+    a.href=url;
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+  }else{
+    a.addEventListener("click",e=>e.preventDefault());
+  }
+});
+
+/* ORİJİNAL RADYO BAĞLANTILARI */
+const STREAM="https://radyohost.ugnhosting.com/8018/stream";
+const INFO="https://radyohost.ugnhosting.com/cp/get_info.php?p=8018";
+
+const audio=document.getElementById("audio");
+const play=document.getElementById("playBtn");
+const icon=document.getElementById("playIcon");
+const disc=document.getElementById("disc");
+const volume=document.getElementById("volume");
+const mute=document.getElementById("muteBtn");
+const status=document.getElementById("playerStatus");
+const errorBox=document.getElementById("playerError");
+const songTitle=document.getElementById("songTitle");
+const songArtist=document.getElementById("songArtist");
+const wave=document.getElementById("wave");
+
+let wanted=false;
+let playing=false;
+let timeout=null;
+let frame=null;
+let started=0;
+
+const PLAY_PATH=
+  "M6 4.7Q6 2 8.5 3.4l12 7.2q2.2 1.4 0 2.8l-12 7.2Q6 22 6 19.3Z";
+const STOP_PATH=
+  "M5 5h14v14H5z";
+
+function drawWave(t=0){
+  const w=wave.clientWidth;
+  if(!w)return;
+
+  const ctx=wave.getContext("2d");
+  const ratio=window.devicePixelRatio||1;
+
+  wave.width=Math.round(w*ratio);
+  wave.height=Math.round(48*ratio);
+  ctx.scale(ratio,ratio);
+
+  for(let j=0;j<w/5;j++){
+    const f=j*5/w;
+    const h=(
+      4+
+      35*Math.pow(Math.abs(Math.cos(j*43.83)),2)*
+      (.55+.45*Math.sin(j*.41))+
+      8*Math.sin(23*j)**2
+    )*(playing?.74+.4*Math.sin(j*.8+t*.006):1);
+
+    ctx.fillStyle=
+      j%3===0
+      ?"rgba(155,48,255,.85)"
+      :"rgba(0,255,255,"+(.5+.5*Math.sin(f*Math.PI))+")";
+
+    ctx.fillRect(j*5,24-h/2,2.7,h);
+  }
+}
+
+function animate(t){
+  if(t-started>45){
+    drawWave(t);
+    started=t;
+  }
+  if(playing)frame=requestAnimationFrame(animate);
+}
+
+function state(on){
+  playing=on;
+  disc.classList.toggle("spinning",on);
+  icon.setAttribute("d",wanted?STOP_PATH:PLAY_PATH);
+  play.setAttribute(
+    "aria-label",
+    wanted?"Radyoyu durdur":"Radyoyu başlat"
+  );
+
+  cancelAnimationFrame(frame);
+  drawWave();
+
+  if(on&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    frame=requestAnimationFrame(animate);
+  }
+
+  status.textContent=on
+    ?"● CANLI YAYIN ÇALIYOR"
+    :wanted
+      ?"● YAYINA BAĞLANILIYOR..."
+      :"● LIVE RADIO · Dinlemek için oynat'a basın";
+}
+
+function end(fail=false){
+  wanted=false;
+  clearTimeout(timeout);
+
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+
+  state(false);
+  errorBox.hidden=!fail;
+
+  if(fail)status.textContent="● YAYIN BAĞLANTI HATASI";
+}
+
+function start(){
+  wanted=true;
+  errorBox.hidden=true;
+  state(false);
+
+  audio.src=STREAM;
+
+  timeout=setTimeout(()=>end(true),20000);
+
+  audio.play().catch(e=>{
+    if(wanted&&e.name!=="AbortError")end(true);
+  });
+}
+
+play.onclick=()=>wanted?end():start();
+
+audio.onplaying=()=>{
+  clearTimeout(timeout);
+  state(true);
+};
+
+audio.onerror=audio.onended=()=>{
+  if(wanted)end(true);
+};
+
+audio.onwaiting=()=>{
+  if(wanted){
+    state(false);
+    clearTimeout(timeout);
+    timeout=setTimeout(()=>end(true),20000);
+  }
+};
+
+audio.onpause=()=>{
+  if(wanted&&!audio.ended)end();
+};
+
+function syncVolume(){
+  mute.textContent=
+    audio.muted||audio.volume===0?"🔇":"🔊";
+}
+
+volume.oninput=()=>{
+  audio.volume=volume.value/100;
+  audio.muted=false;
+  syncVolume();
+};
+
+volume.oninput();
+
+mute.onclick=()=>{
+  audio.muted=!audio.muted;
+  syncVolume();
+};
+
+window.addEventListener("resize",()=>drawWave());
+drawWave();
+
+/* CANLI PARÇA BİLGİSİ */
+async function updateSong(){
+  try{
+    const response=await fetch(
+      INFO+"&_t="+Date.now(),
+      {signal:AbortSignal.timeout(10000)}
+    );
+
+    if(!response.ok)return;
+
+    const info=await response.json();
+
+    let name=
+      info.title||
+      info.songtitle||
+      info.current_song||
+      info.song||
+      info.nowplaying||
+      info.now_playing?.song?.text;
+
+    if(typeof name==="object"&&name){
+      name=name.text||name.title;
+    }
+
+    if(typeof name==="string"&&name.trim()){
+      const parts=name.split(/\s+-\s+/);
+
+      if(parts.length>1){
+        songArtist.textContent=parts.shift();
+        songTitle.textContent=parts.join(" - ");
+      }else{
+        songTitle.textContent=name;
+        songArtist.textContent=info.artist||"Mexalounge Radio";
+      }
+    }
+  }catch(e){
+    /* Metadata erişilemezse yayın devam eder. */
+  }
+}
+
+updateSong();
+setInterval(updateSong,25000);
+
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>

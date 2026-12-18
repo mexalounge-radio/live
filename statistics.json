@@ -1,0 +1,120 @@
+{
+  "period": "December 2026 (as of December 18)",
+  "updatedAt": "18.12.2026",
+
+  "current": {
+    "totalListeners": 183,
+    "uniqueListeners": 183,
+    "averageMinutes": 27.3,
+    "countryCount": 51,
+    "listeningTime": "154h 45m",
+    "listeningMinutes": 9285,
+    "tracksPlayed": 2986,
+    "totalTracks": 970
+  },
+
+  "previous": {
+    "totalListeners": 209,
+    "uniqueListeners": 209,
+    "averageMinutes": 23.7,
+    "countryCount": 53,
+    "listeningTime": "91h 33m",
+    "listeningMinutes": 5493,
+    "tracksPlayed": null,
+    "totalTracks": null
+  },
+
+  "countries": [
+    {
+      "name": "Turkey",
+      "listeningSeconds": 363539
+    },
+    {
+      "name": "United States",
+      "listeningSeconds": 121441
+    },
+    {
+      "name": "Unknown",
+      "listeningSeconds": 72060
+    },
+    {
+      "name": "Spain",
+      "listeningSeconds": 33479
+    },
+    {
+      "name": "Switzerland",
+      "listeningSeconds": 31440
+    },
+    {
+      "name": "Ukraine",
+      "listeningSeconds": 25801
+    },
+    {
+      "name": "Belgium",
+      "listeningSeconds": 21720
+    },
+    {
+      "name": "Germany",
+      "listeningSeconds": 11639
+    },
+    {
+      "name": "France",
+      "listeningSeconds": 8760
+    },
+    {
+      "name": "Netherlands",
+      "listeningSeconds": 7261
+    }
+  ],
+
+  "previousCountries": [
+    {
+      "name": "United States",
+      "listeningSeconds": 202023
+    },
+    {
+      "name": "Turkey",
+      "listeningSeconds": 118923
+    },
+    {
+      "name": "France",
+      "listeningSeconds": 22681
+    },
+    {
+      "name": "Italy",
+      "listeningSeconds": 18780
+    },
+    {
+      "name": "Finland",
+      "listeningSeconds": 14459
+    },
+    {
+      "name": "Spain",
+      "listeningSeconds": 13980
+    },
+    {
+      "name": "Sweden",
+      "listeningSeconds": 10500
+    },
+    {
+      "name": "Romania",
+      "listeningSeconds": 7485
+    },
+    {
+      "name": "Germany",
+      "listeningSeconds": 7380
+    },
+    {
+      "name": "Portugal",
+      "listeningSeconds": 4799
+    }
+  ],
+
+  "social": {
+    "instagram": 2,
+    "discord": 6,
+    "linkedin": 2,
+    "kick": 2,
+    "twitch": 3
+  }
+}
