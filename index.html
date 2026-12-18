@@ -35,10 +35,11 @@ nav a:first-child{color:var(--lime)}
 #drawer a{min-height:44px;border-bottom:1px solid #ffffff14}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse 62% 135% at 97% 0%,#dcaeff 1%,#8d38e8 38%,#3d1766 56%,transparent 90%),radial-gradient(ellipse 75% 95% at 89% 82%,#c47aff 1%,#2b1047 43%,transparent 82%),linear-gradient(117deg,#181421,#0d0b12 59%,#2d144a);padding:clamp(32px,4.2vw,62px);padding-bottom:26px;box-shadow:inset 0 0 0 1px #ffffff14}
 #grain{position:absolute;inset:0;height:100%;width:100%;mix-blend-mode:overlay;opacity:.5;z-index:-1}
-.disc{pointer-events:none;position:absolute;width:54%;aspect-ratio:1;right:-2.6%;top:44%;transform:translateY(-50%) rotate(-15deg);border-radius:50%;background:#08070c;box-shadow:-14px 16px 30px #060509aa,-35px 30px 75px #0008;z-index:-1}
+.disc{pointer-events:none;position:absolute;width:44%;aspect-ratio:1;right:-2.6%;top:44%;transform:translateY(-50%) rotate(-15deg);border-radius:50%;background:#08070c;box-shadow:-14px 16px 30px #060509aa,-35px 30px 75px #0008;z-index:-1}
+.disc-spin{position:absolute;inset:0;animation:spin 20s linear infinite paused}
+.playing .disc-spin{animation-play-state:running}
 #record{width:100%;height:100%;display:block;border-radius:50%}
-.disc svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 20s linear infinite paused}
-.playing .disc svg{animation-play-state:running}
+.disc svg{position:absolute;inset:0;width:100%;height:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 .meta{gap:17px;font-size:14px;font-weight:500;color:#e3e0ec;flex-wrap:wrap}
 .badge{font-size:12px;letter-spacing:1.4px;font-weight:750;color:var(--lime);background:#9d4edd1f;border:1px solid #c27aff42;border-radius:20px;gap:8px;padding:6px 13px}
@@ -104,7 +105,7 @@ dialog .track b,dialog .track small{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:1000px){
 nav{gap:19px}.tools{gap:0}.menu{margin-left:0}.brand{font-size:21px}.wrap{width:93%}
 .split{gap:4%}.hours{width:94px}.row{gap:12px}
-.disc{width:60%;right:-10%}.cities{grid-template-columns:repeat(4,1fr);row-gap:26px}
+.disc{width:48%;right:-10%}.cities{grid-template-columns:repeat(4,1fr);row-gap:26px}
 }
 @media(max-width:840px){
 nav{display:none}header{height:78px}.player{gap:14px;padding:0 16px}.volume{padding-left:8px}
@@ -114,7 +115,7 @@ nav{display:none}header{height:78px}.player{gap:14px;padding:0 16px}.volume{padd
 @media(max-width:650px){
 .wrap{width:calc(100% - 32px)}header{height:74px}.brand{font-size:20px;gap:7px}.brand svg{width:35px}.tools>*{width:34px}.menu{min-height:40px;margin-left:4px}
 .hero{border-radius:21px;padding:24px 20px 14px;background:radial-gradient(ellipse 85% 78% at 92% 73%,#cfa0ff,#7b2cbf 37%,#240d3d 65%,transparent 91%),linear-gradient(135deg,#1b1626,#0b0910)}
-.disc{width:min(92%,360px);top:auto;bottom:-4px;right:-13%;transform:rotate(-16deg)}
+.disc{width:min(76%,300px);top:auto;bottom:-4px;right:-10%;transform:rotate(-16deg)}
 h1{font-size:clamp(44px,11.95vw,68px);margin:24px 0 14px}.tag{font-size:15px;max-width:85%;line-height:1.4;text-shadow:0 1px 6px #000}
 .meta{font-size:13px;gap:12px}.badge{padding:5px 10px}
 .dock{margin:clamp(175px,54vw,245px) -8px 0;height:82px}
@@ -130,7 +131,7 @@ h1{font-size:clamp(44px,11.95vw,68px);margin:24px 0 14px}.tag{font-size:15px;max
 footer .brand{width:100%}.wallet{grid-template-columns:1fr auto;gap:6px}.wallet code{grid-row:2;grid-column:1/-1}
 }
 @media(max-width:370px){.tools>a{display:none}.wrap{width:calc(100% - 24px)}.hero{padding:20px 16px 10px}h2{font-size:21px}.row{gap:9px}.player{gap:9px;padding:0 9px}.play{width:46px}.link{font-size:13px}.on:before{display:none}}
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.disc svg{animation:none}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.disc-spin{animation:none}}
 #dates{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}#dates span{padding:8px 0;border-radius:8px}#dates b{font-size:14px;color:var(--sub)}#dates .today{color:#12091c;background:var(--lime)}#utc{min-height:44px}#ranking .track b,#ranking .track small{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:650px){#utc{font-size:13px}.city time{font-variant-numeric:tabular-nums}.hero .disc{top:auto}.hero .tag{max-width:80%}}
 
@@ -189,14 +190,14 @@ h2 {
 <main>
 <div class="hero">
 <canvas id="grain" width="1100" height="510" aria-hidden="true"></canvas>
-<div class="disc" aria-hidden="true"><canvas id="record" width="1400" height="1400"></canvas>
+<div class="disc" aria-hidden="true"><div class="disc-spin"><canvas id="record" width="1400" height="1400"></canvas>
 <svg viewBox="0 0 600 600" style="color:#140921;stroke:none;fill:currentColor">
 <defs><path id="ring" d="M300 300m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs>
 <g font-size="10" letter-spacing="2.3" font-weight="bold"><text><textPath href="#ring" startOffset="25%" text-anchor="middle">MEXALOUNGE RADIO</textPath></text><text><textPath href="#ring" startOffset="75%" text-anchor="middle">ELECTRONIC MUSIC</textPath></text></g>
 <use href="#logo" x="264" y="227" width="72" height="61"/><g font-size="20" font-weight="bold" text-anchor="middle" letter-spacing="-1.2"><text x="300" y="337">Mexalounge</text></g>
 <text x="300" y="352" font-size="10" text-anchor="middle" letter-spacing="4" font-weight="bold">RADIO</text>
 <circle cx="214" cy="300" r="2.5"/><circle cx="386" cy="300" r="2.5"/>
-</svg></div>
+</svg></div></div>
 <div class="meta"><span class="badge">ON AIR</span><span id="listeners" hidden><svg viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span></span></span><span class="mk-group"><span class="mk-sep">·</span><span class="mk-label">Media Kit</span><span class="mk-lang"><a href="./ENG_Mexalounge_Radio_Media_Kit.html">ENG</a><span class="mk-sep">|</span><a href="./TR_Mexalounge_Radio_Media_Kit.html">TR</a><span class="stat-links"><span class="stat-title">Statistics</span><a href="https://mexalounge-radio.github.io/live/ENG_Audience_Statistics.html" target="_blank" rel="noopener noreferrer">ENG</a><span class="separator">|</span><a href="https://mexalounge-radio.github.io/live/TR_Audience_Statistics.html" target="_blank" rel="noopener noreferrer">TR</a></span></span></span></div>
 <h1>Mexalounge Radio</h1>
 <div class="dock"><div class="player">
