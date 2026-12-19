@@ -363,10 +363,10 @@ return artworkCache.get(term)
 }
 function applyArtwork(canvas,url){
 if(!canvas.isConnected)return
-let img=el('img','cover');img.alt='';img.loading='lazy'
+let img=el('img','cover');img.alt=''
 let fallback='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=120&auto=format&fit=crop&q=60'
 img.onerror=()=>{img.onerror=null;img.src=fallback}
-img.onload=()=>{if(canvas.isConnected)canvas.replaceWith(img)}
+canvas.replaceWith(img)
 img.src=url||fallback
 }
 function tracks(){
