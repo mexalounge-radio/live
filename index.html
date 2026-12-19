@@ -98,6 +98,7 @@ details{margin:24px 0;border-top:1px solid var(--line);padding-top:20px}summary{
 .wallet code{overflow-wrap:anywhere;color:#ccc;font-size:14px}.wallet button{color:var(--lime);min-height:44px}
 footer{padding-bottom:130px;display:flex;gap:22px;justify-content:space-between;flex-wrap:wrap;align-items:start}
 footer div a{font-size:14px;color:#bbb;min-height:38px}
+footer .copyright{font-size:14px;color:#bbb}
 #notice{background:#f5f3fa;color:#15121d;position:fixed;bottom:130px;left:50%;transform:translateX(-50%);padding:12px 18px;z-index:25;border-radius:16px;width:max-content;max-width:92%}
 .announcement-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;background:#1e1429;border-bottom:1px solid #b86bff55;color:#eee3fa;text-align:center;font-size:14px}
 .announcement-bar strong{color:var(--lime);font-size:12px;letter-spacing:1px}
@@ -239,7 +240,7 @@ You can follow real-time updates during the maintenance on our Discord channels.
 <section id="players" class="block"><div class="head"><h2>More Ways to Listen</h2></div><div class="links" id="platforms"></div></section>
 <section id="connect" class="block"><div class="head"><h2>Community & Support</h2></div><div class="links" id="social"></div><details id="support"><summary>Support the radio</summary></details></section>
 </main>
-<footer><a class="brand" href="https://mexaloungeradio.blogspot.com/"><svg><use href="#logo"/></svg>Mexalounge</a><div id="info"></div><div id="join"></div><div id="legal"></div></footer>
+<footer><a class="brand" href="https://mexaloungeradio.blogspot.com/"><svg><use href="#logo"/></svg>Mexalounge</a><div id="info"></div><div id="join"></div><div id="legal"></div><small class="copyright">© Mexalounge Radio</small></footer>
 </div>
 <dialog id="calendar"><div class="head"><h2>Calendar</h2><button aria-label="Close calendar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="dates"></div></dialog>
 <dialog id="list"><div class="head"><h2>Recently Played</h2><button aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><span class="time" id="historyDate"></span><div id="allTracks"></div></dialog>
@@ -333,14 +334,14 @@ $('#full').textContent=expanded?'Show less':'Full schedule'}
 $('#zone').onchange=schedule;$('#full').onclick=()=>{expanded=!expanded;schedule()};schedule();setInterval(schedule,30000);
 let clocks=['Europe/London','Europe/Berlin','Europe/Istanbul','Asia/Dubai','Asia/Tokyo','Australia/Sydney','America/New_York','America/Sao_Paulo'].map(zone=>{
 let box=el('div','city'),t=el('time'),d=el('small');box.append(el('b','',zone.split('/')[1].replaceAll('_',' ').replace('Sao','São')),t,d);$('.cities').append(box)
-let f=new Intl.DateTimeFormat('en-GB',{timeZone:zone,timeStyle:'medium'}),date=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'short',day:'numeric',month:'short'});return now=>{t.textContent=f.format(now);d.textContent=date.format(now)}})
+let f=new Intl.DateTimeFormat('en-GB',{timeZone:zone,timeStyle:'short'}),date=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'short',day:'numeric',month:'short'});return now=>{t.textContent=f.format(now);d.textContent=date.format(now)}})
 $('#utc').onclick=()=>{
 let d=new Date(),y=d.getUTCFullYear(),m=d.getUTCMonth(),first=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
 $('#calendar h2').textContent=d.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})+' UTC';
 let box=$('#dates');box.replaceChildren();for(let label of 'Mo Tu We Th Fr Sa Su'.split(' '))box.append(el('b','',label));
 for(let i=1-first;i<=days;i++)box.append(el('span',i===d.getUTCDate()?'today':'',i>0?i:''));$('#calendar').showModal()}
 $('#calendar button').onclick=()=>$('#calendar').close()
-function tick(){let now=new Date();clocks.forEach(fn=>fn(now));$('#utc').textContent=now.toISOString().slice(11,19)+' UTC'}tick();setInterval(tick,1000)
+function tick(){let now=new Date();clocks.forEach(fn=>fn(now));$('#utc').textContent=now.toISOString().slice(11,16)+' UTC'}tick();setInterval(tick,1000)
 function cover(i){
 let c=el('canvas','cover');c.width=c.height=130;let g=c.getContext('2d'),img=g.createImageData(130,130);
 let tone=[[184,107,255],[138,63,219],[168,140,214],[155,81,224],[212,150,255],[114,46,186]][i%6]
