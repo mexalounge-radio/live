@@ -372,7 +372,7 @@ let preview;if(i<5){let copy=r.cloneNode(true);preview=cover(i);copy.replaceChil
 artworkFor(v).then(url=>{applyArtwork(image,url);if(preview)applyArtwork(preview,url)})})}
 $('#showHistory').onclick=()=>$('#list').showModal();$('#list button').onclick=()=>$('#list').close()
 let chartOpen=false;function chart(){
-$('#ranking').replaceChildren();data.top20.slice(0,chartOpen?20:5).forEach(v=>{let r=el('div','row');r.append(el('b','count',String(v.rank).padStart(2,'0')),details(v.title,v.artist),el('span','count',v.play_count+' plays'));$('#ranking').append(r)});$('#allChart').textContent=chartOpen?'Show less':'Show all 20'}
+$('#ranking').replaceChildren();data.top20.slice(0,chartOpen?20:5).forEach((v,i)=>{let r=el('div','row'),image=cover(i);r.append(el('b','count',String(v.rank).padStart(2,'0')),image,details(v.title,v.artist),el('span','count',v.play_count+' plays'));$('#ranking').append(r);artworkFor(v).then(url=>applyArtwork(image,url))});$('#allChart').textContent=chartOpen?'Show less':'Show all 20'}
 $('#allChart').onclick=()=>{chartOpen=!chartOpen;chart()}
 let fest=false,limit=4;
 function card(title,meta,url,src,i){
