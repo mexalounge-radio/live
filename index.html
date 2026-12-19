@@ -347,10 +347,26 @@ for(let x=0;x<130;x++)for(let y=0;y<130;y++){
 let X=x-65,Y=y-65,r=Math.hypot(X,Y),a=Math.atan2(Y,X),k=(y*130+x)*4
 let v=[.48+.47*Math.sin(r*.13+a*2+Math.sin(Y*.1))+.1*Math.sin(r*1.5),.4+.45*Math.cos(X*.06+Math.sin(Y*.04)*3)+.11*Math.sin(X+Y*.6),.15+.68*Math.abs(Math.sin(.08*X+.03*Y+Math.sin(.078*Y)*1.9))**5,.55+.44*Math.sin(a*5+r*.18),.36+.52*Math.sin(x*.045+Math.cos(y*.1)*2)][i%5]+.17*(Math.random()-.5)
 for(let j=0;j<3;j++)img.data[k+j]=12+tone[j]*v;img.data[k+3]=255}g.putImageData(img,0,0);return c}
+const artworkCache=new Map()
+function artworkFor(v){
+let term=v.artist+' '+v.title
+if(!artworkCache.has(term)){
+let url='https://itunes.apple.com/search?'+new URLSearchParams({term,entity:'song',limit:'1'})
+artworkCache.set(term,fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>data.results?.[0]?.artworkUrl100||null).catch(e=>{console.warn('Could not find artwork for '+term+':',e);return null}))
+}
+return artworkCache.get(term)
+}
+function applyArtwork(canvas,url){
+if(!url||!canvas.isConnected)return
+let img=el('img','cover');img.alt='';img.loading='lazy'
+img.onload=()=>{if(canvas.isConnected)canvas.replaceWith(img)}
+img.src=url.replace(/100x100bb/, '600x600bb')
+}
 function tracks(){
 $('#allTracks').replaceChildren();$('#historyList').replaceChildren();$('#historyDate').textContent=data.history[0]?.time?.slice(0,10)||''
-data.history.slice(0,10).forEach((v,i)=>{let r=el('div','row'),time=el('time','time',v.time.slice(11,16));time.title=v.time;r.append(cover(i),details(v.title,v.artist),time);$('#allTracks').append(r)
-if(i<5){let copy=r.cloneNode(true);copy.replaceChild(cover(i),copy.firstChild);$('#historyList').append(copy)}})}
+data.history.slice(0,10).forEach((v,i)=>{let r=el('div','row'),image=cover(i),time=el('time','time',v.time.slice(11,16));time.title=v.time;r.append(image,details(v.title,v.artist),time);$('#allTracks').append(r)
+let preview;if(i<5){let copy=r.cloneNode(true);preview=cover(i);copy.replaceChild(preview,copy.firstChild);$('#historyList').append(copy)}
+artworkFor(v).then(url=>{applyArtwork(image,url);if(preview)applyArtwork(preview,url)})})}
 $('#showHistory').onclick=()=>$('#list').showModal();$('#list button').onclick=()=>$('#list').close()
 let chartOpen=false;function chart(){
 $('#ranking').replaceChildren();data.top20.slice(0,chartOpen?20:5).forEach(v=>{let r=el('div','row');r.append(el('b','count',String(v.rank).padStart(2,'0')),details(v.title,v.artist),el('span','count',v.play_count+' plays'));$('#ranking').append(r)});$('#allChart').textContent=chartOpen?'Show less':'Show all 20'}
@@ -370,7 +386,7 @@ async function refresh(k,fn){
 try{let r=await fetch('https://raw.githubusercontent.com/kadirtank-cell/mexalounge-events/refs/heads/main/'+k+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let a=await r.json();if(Array.isArray(a)&&(a.length||k==='events'||k==='festival')){data[k]=a;fn()}else throw Error('Unexpected data format')}
 catch(e){console.warn('Could not refresh '+k+' data:',e);if(k==='events'||k==='festival')note('Could not refresh event data. Showing the saved list.')}}
 tracks();chart();events()
-refresh('history',tracks);refresh('top20',chart);refresh('events',events);refresh('festival',events);setInterval(()=>refresh('history',tracks),90000)
+refresh('history',tracks);refresh('top20',chart);refresh('events',events);refresh('festival',events);setInterval(()=>refresh('history',tracks),14*60*1000)
 setInterval(()=>{refresh('events',events);refresh('festival',events)},900000)
 function bloggerFeed(){
 return new Promise((resolve,reject)=>{
