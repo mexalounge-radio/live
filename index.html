@@ -11,6 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0910">
+<link rel="icon" href="./favicon.ico" sizes="any">
 <title>Mexalounge Radio — Independent electronic music</title>
 <style>
 *{box-sizing:border-box}
@@ -348,11 +349,19 @@ let X=x-65,Y=y-65,r=Math.hypot(X,Y),a=Math.atan2(Y,X),k=(y*130+x)*4
 let v=[.48+.47*Math.sin(r*.13+a*2+Math.sin(Y*.1))+.1*Math.sin(r*1.5),.4+.45*Math.cos(X*.06+Math.sin(Y*.04)*3)+.11*Math.sin(X+Y*.6),.15+.68*Math.abs(Math.sin(.08*X+.03*Y+Math.sin(.078*Y)*1.9))**5,.55+.44*Math.sin(a*5+r*.18),.36+.52*Math.sin(x*.045+Math.cos(y*.1)*2)][i%5]+.17*(Math.random()-.5)
 for(let j=0;j<3;j++)img.data[k+j]=12+tone[j]*v;img.data[k+3]=255}g.putImageData(img,0,0);return c}
 const artworkCache=new Map()
+let artworkRequest=0
 function artworkFor(v){
 let term=v.artist+' '+v.title
 if(!artworkCache.has(term)){
-let url='https://itunes.apple.com/search?'+new URLSearchParams({term,entity:'song',limit:'1'})
-artworkCache.set(term,fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>data.results?.[0]?.artworkUrl100||null).catch(e=>{console.warn('Could not find artwork for '+term+':',e);return null}))
+artworkCache.set(term,new Promise(resolve=>{
+let callback='__mexaloungeArtwork'+(++artworkRequest),script=el('script')
+let timer=setTimeout(()=>finish(null),10000)
+function finish(url){clearTimeout(timer);delete window[callback];script.remove();resolve(url)}
+window[callback]=data=>finish(data.results?.[0]?.artworkUrl100||null)
+script.onerror=()=>{console.warn('Could not search artwork for '+term);finish(null)}
+script.src='https://itunes.apple.com/search?'+new URLSearchParams({term,entity:'song',limit:'1',callback})
+document.head.append(script)
+}))
 }
 return artworkCache.get(term)
 }
